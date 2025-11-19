@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>❤️</title>
+  <style>
+    canvas {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="heart"></canvas>
+  <script>
+    window.requestAnimationFrame =
+      window.__requestAnimationFrame ||
+      window.requestAnimationFrame ||
+      window.webkitRequestAnimationFrame ||
+      window.mozRequestAnimationFrame ||
+      window.oRequestAnimationFrame ||
+      window.msRequestAnimationFrame ||
+      (function () {
+        return function (callback, element) {
+          var lastTime = element.__lastTime || 0;
+          var currTime = Date.now();
+          var timeToCall = Math.max(1, 33 - (currTime - lastTime));
+          window.setTimeout(callback, timeToCall);
+          element.__lastTime = currTime + timeToCall;
+        };
+      })();
+
+    window.isDevice = /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini/i.test(
+      (navigator.userAgent || navigator.vendor || window.opera).toLowerCase()
+    );
+
+    var loaded = false;
+
+    var init = function () {
+      if (loaded) return;
+      loaded = true;
+      var mobile = window.isDevice;
+      var koef = mobile ? 0.5 : 1;
+      var canvas = document.getElementById("heart");
+      var ctx = canvas.getContext("2d");
+      var width = (canvas.width = koef * innerWidth);
+      var height = (canvas.height = koef * innerHeight);
+      var rand = Math.random;
+
+      ctx.fillStyle = "rgba(0,0,0,1)";
+      ctx.fillRect(0, 0, width, height);
+
+      var drawText = function () {
+        var text = "Voce merece o mundo, merece o universo todo, mas infelizmente nao posso te dar tudo. Eu nao sou bom o bastante, nem bom o tempo todo, mas eu quero que saiba que eu te amo e que faria qualquer coisa por voce, mesmo voce achando que nao.";
+        // Ajustes responsivos: tamanhos maiores e largura para mobile
+        var fontSize = mobile ? Math.max(14, Math.round(width * 0.028)) : 16; // mobile mais legível
+        ctx.font = "600 " + fontSize + "px Arial, sans-serif";
+
+        // Cor estática ciano combinando com o coração
+        var fillColor = "rgba(51, 204, 255, 1)"; // azul/ciano brilhante
+
+        ctx.save();
+        ctx.fillStyle = fillColor;
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+
+        // Sombra sutil para legibilidade (estática)
+        ctx.shadowColor = "rgba(0,0,0,0.45)";
+        ctx.shadowBlur = mobile ? 3 : 6;
+
+        // Em mobile, usar quase a largura total e começar com margem à esquerda
+        var maxWidth = mobile ? width * 0.86 : width * 0.22;
+        var sidePadding = mobile ? width * 0.07 : 0; // margem esquerda em mobile
+        var lineHeight = fontSize * 1.25;
+
+        // Quebra de texto em palavras (texto principal)
+        var words = text.split(' ');
+        var lines = [];
+        var line = '';
+        for (var i = 0; i < words.length; i++) {
+          var testLine = line ? line + ' ' + words[i] : words[i];
+          var metrics = ctx.measureText(testLine);
+          if (metrics.width > maxWidth && line) {
+            lines.push(line);
+            line = words[i];
+          } else {
+            line = testLine;
+          }
+        }
+        if (line) lines.push(line);
+
+        // Posiciona: em mobile usar topo-centralizado com margem, em desktop à direita do coração
+        var startX = mobile ? sidePadding : (width * 0.62);
+        var centerY = height / 2.2;
+        var totalHeight = lines.length * lineHeight;
+        var startY = mobile ? Math.max(height * 0.08, centerY - totalHeight / 2) : centerY - totalHeight / 2;
+
+        for (var j = 0; j < lines.length; j++) {
+          ctx.fillText(lines[j], startX, startY + j * lineHeight);
+        }
+
+        // Texto secundário logo abaixo (mesma fonte/tamanho)
+        var smallText = "A minha maior conquista vai ser construir uma familia ao seu lado, vivendo nossos sonhos juntos. Prefiro o dificil contigo, do que o facil sem voce.";
+        ctx.font = "600 " + fontSize + "px Arial, sans-serif";
+        ctx.fillStyle = fillColor;
+        ctx.shadowBlur = mobile ? 3 : 6;
+
+        // Quebra do texto secundário
+        var smallMaxWidth = maxWidth;
+        var smallLineHeight = fontSize * 1.25;
+        var smallWords = smallText.split(' ');
+        var smallLines = [];
+        var sLine = '';
+        for (var si = 0; si < smallWords.length; si++) {
+          var test = sLine ? sLine + ' ' + smallWords[si] : smallWords[si];
+          var m = ctx.measureText(test);
+          if (m.width > smallMaxWidth && sLine) {
+            smallLines.push(sLine);
+            sLine = smallWords[si];
+          } else {
+            sLine = test;
+          }
+        }
+        if (sLine) smallLines.push(sLine);
+
+        var gap = mobile ? fontSize * 0.6 : 8;
+        var smallStartY = startY + totalHeight + gap + smallLineHeight / 2;
+        for (var sj = 0; sj < smallLines.length; sj++) {
+          ctx.fillText(smallLines[sj], startX, smallStartY + sj * smallLineHeight);
+        }
+
+        // Terceiro texto (abaixo do segundo) - estático
+        var thirdText = "Lembro quando nos estava no começo, voce era apaixonada por mim infelizmente o tempo passou e eu errei muito contigo pelas minhas atitudes, mas mesmo assim meu amor por voce continua isso pode ter certeza! Jamais vou pensar em outra ou em te trair ate pq voce e a menina que eu ajoelhei e orei pra da certo. EU TE AMO! Desculpa por tudo de verdade, mas uma coisa pode ter certeza, Eu vou fazer voce me amar novamente igual antes, vamos conquista tudo que almeijamos e o mais importante construir nossa familia juntos, nossos filhos vai ter seus olhos... Se Deus quiser, te amo muito";
+        ctx.font = "600 " + fontSize + "px Arial, sans-serif";
+        ctx.fillStyle = fillColor;
+        ctx.shadowBlur = mobile ? 3 : 6;
+
+        var thirdMaxWidth = maxWidth;
+        var thirdLineHeight = fontSize * 1.25;
+        var thirdWords = thirdText.split(' ');
+        var thirdLines = [];
+        var tLine = '';
+        for (var ti = 0; ti < thirdWords.length; ti++) {
+          var tTest = tLine ? tLine + ' ' + thirdWords[ti] : thirdWords[ti];
+          var tm = ctx.measureText(tTest);
+          if (tm.width > thirdMaxWidth && tLine) {
+            thirdLines.push(tLine);
+            tLine = thirdWords[ti];
+          } else {
+            tLine = tTest;
+          }
+        }
+        if (tLine) thirdLines.push(tLine);
+
+        var gap2 = mobile ? fontSize * 0.6 : 8;
+        var thirdStartY = smallStartY + smallLines.length * smallLineHeight + gap2 + thirdLineHeight / 2;
+        for (var tj = 0; tj < thirdLines.length; tj++) {
+          ctx.fillText(thirdLines[tj], startX, thirdStartY + tj * thirdLineHeight);
+        }
+
+        ctx.restore();
+      };
+
+      var heartPosition = function (rad) {
+        return [
+          Math.pow(Math.sin(rad), 3),
+          -(
+            15 * Math.cos(rad) -
+            5 * Math.cos(2 * rad) -
+            2 * Math.cos(3 * rad) -
+            Math.cos(4 * rad)
+          ),
+        ];
+      };
+
+      var scaleAndTranslate = function (pos, sx, sy, dx, dy) {
+        return [dx + pos[0] * sx, dy + pos[1] * sy];
+      };
+
+      window.addEventListener("resize", function () {
+        width = canvas.width = koef * innerWidth;
+        height = canvas.height = koef * innerHeight;
+        ctx.fillStyle = "rgba(0,0,0,1)";
+        ctx.fillRect(0, 0, width, height);
+      });
+
+      var traceCount = mobile ? 20 : 50;
+      var pointsOrigin = [];
+      var dr = mobile ? 0.3 : 0.1;
+      for (var i = 0; i < Math.PI * 2; i += dr)
+        pointsOrigin.push(scaleAndTranslate(heartPosition(i), 310, 19, 0, 0)); 
+      for (var i = 0; i < Math.PI * 2; i += dr)
+        pointsOrigin.push(scaleAndTranslate(heartPosition(i), 250, 15, 0, 0)); 
+      for (var i = 0; i < Math.PI * 2; i += dr)
+        pointsOrigin.push(scaleAndTranslate(heartPosition(i), 190, 11, 0, 0)); 
+
+      var heartPointsCount = pointsOrigin.length;
+      var targetPoints = [];
+
+      var pulse = function (kx, ky) {
+        for (var i = 0; i < pointsOrigin.length; i++) {
+          targetPoints[i] = [
+            kx * pointsOrigin[i][0] + width / 2,
+            ky * pointsOrigin[i][1] + height / 2.2,
+          ];
+        }
+      };
+
+      var e = [];
+      for (var i = 0; i < heartPointsCount; i++) {
+        var x = rand() * width;
+        var y = rand() * height;
+        e[i] = {
+          vx: 0,
+          vy: 0,
+          R: 2,
+          speed: rand() + 5,
+          q: ~~(rand() * heartPointsCount),
+          D: 2 * (i % 2) - 1,
+          force: 0.2 * rand() + 0.7,
+          f: "rgba(51, 204, 255, 0.7)",
+          trace: Array.from({ length: traceCount }, () => ({ x, y })),
+        };
+      }
+
+      var config = { traceK: 0.4, timeDelta: 0.6 };
+      var time = 0;
+
+      var loop = function () {
+        var n = -Math.cos(time);
+        pulse((1 + n) * 0.5, (1 + n) * 0.5);
+        time += (Math.sin(time) < 0 ? 9 : n > 0.8 ? 0.2 : 1) * config.timeDelta;
+
+        ctx.fillStyle = "rgba(0,0,0,.1)";
+        ctx.fillRect(0, 0, width, height);
+
+        for (var i = e.length; i--; ) {
+          var u = e[i];
+          var q = targetPoints[u.q];
+          var dx = u.trace[0].x - q[0];
+          var dy = u.trace[0].y - q[1];
+          var length = Math.sqrt(dx * dx + dy * dy);
+
+          if (length < 10) {
+            if (rand() > 0.95) {
+              u.q = ~~(rand() * heartPointsCount);
+            } else {
+              if (rand() > 0.99) u.D *= -1;
+              u.q = (u.q + u.D) % heartPointsCount;
+              if (u.q < 0) u.q += heartPointsCount;
+            }
+          }
+
+          u.vx += (-dx / length) * u.speed;
+          u.vy += (-dy / length) * u.speed;
+          u.trace[0].x += u.vx;
+          u.trace[0].y += u.vy;
+          u.vx *= u.force;
+          u.vy *= u.force;
+
+          for (var k = 0; k < u.trace.length - 1; k++) {
+            var T = u.trace[k];
+            var N = u.trace[k + 1];
+            N.x -= config.traceK * (N.x - T.x);
+            N.y -= config.traceK * (N.y - T.y);
+          }
+
+          ctx.fillStyle = u.f;
+          u.trace.forEach((t) => ctx.fillRect(t.x, t.y, 1, 1));
+        }
+
+        drawText();
+        window.requestAnimationFrame(loop, canvas);
+      };
+
+      loop();
+    };
+
+    var s = document.readyState;
+    if (s === "complete" || s === "loaded" || s === "interactive") init();
+    else document.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
